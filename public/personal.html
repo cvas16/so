@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Módulo de Personal - LATAM</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div class="sidebar">
+      <div class="logo">LATAM <span>OPS</span></div>
+      <div class="menu-label">Navegación</div>
+
+      <a href="index.html" class="nav-btn">Inicio</a>
+      <a href="vuelos.html" class="nav-btn">Vuelos</a>
+      <a href="personal.html" class="nav-btn active"> Personal</a>
+      <a href="operaciones.html" class="nav-btn">Operaciones</a>
+    </div>
+
+    <div class="main-content">
+        <h1>Gestión de Tripulación</h1>
+        <div class="kpi-container">
+            <div class="kpi-card">
+                <div class="kpi-title">Personal Activo</div>
+                <div class="kpi-value" id="kpi-activos" style="color: green;">-</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-title">Bajas / Vacaciones</div>
+                <div class="kpi-value" id="kpi-bajas" style="color: red;">-</div>
+            </div>
+        </div>
+
+        <h3>Nómina de Empleados</h3>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Cargo</th>
+                    <th>Salario</th>
+                    <th>Estado</th>
+                    <th>Acciones RRHH</th>
+                </tr>
+            </thead>
+            <tbody id="tablaPersonalBody"></tbody>
+        </table>
+    </div>
+    <button class="floating-btn" onclick="toggleChat()">💬</button>
+    <div class="chat-popup" id="chatPopup">
+        <div class="header">
+            Asistente LATAM
+            <span style="margin-left:auto; cursor:pointer;" onclick="toggleChat()">✖</span>
+        </div>
+        
+        <div class="messages" id="chatBox">
+            <div class="msg bot">
+                ¡Hola! Soy el asistente virtual de LATAM.<br><br>
+                ¿En qué módulo necesitas ayuda hoy?
+            </div>
+        </div>
+        
+        <div class="loader" id="loader">Consultando...</div>
+
+        <div class="input-area">
+            <input type="text" id="userInput" placeholder="Escribe tu consulta..." onkeypress="handleEnter(event)">
+            <button class="send" onclick="sendCustomMessage()">➤</button>
+        </div>
+    </div>
+    <script src="js/global.js"></script>
+    <script src="js/personal.js"></script>
+    <script>
+      window.onload = function () {
+        cargarTablaPersonal();
+      };
+    </script>
+  </body>
+</html>

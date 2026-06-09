@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Módulo de Vuelos - LATAM</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo">LATAM <span>OPS</span></div>
+        <div class="menu-label">Navegación</div>
+        <a href="index.html" class="nav-btn">Inicio</a>
+        <a href="vuelos.html" class="nav-btn active">Vuelos</a>
+        <a href="personal.html" class="nav-btn">Personal</a>
+        <a href="operaciones.html" class="nav-btn"> Operaciones</a>
+    </div>
+
+    <div class="main-content">
+        <h1>Control de Tráfico Aéreo</h1>
+        
+        <div class="kpi-container">
+            <div class="kpi-card">
+                <div class="kpi-title">Vuelos Programados</div>
+                <div class="kpi-value" id="kpi-total">-</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-title">Atención Requerida</div>
+                <div class="kpi-value" id="kpi-alert" style="color: var(--latam-red);">0</div>
+            </div>
+        </div>
+
+        <h3>Tablero de Salidas (Live)</h3>
+        <div style="background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Origen ➝ Destino</th>
+                        <th>Hora</th>
+                        <th>Estado Actual</th>
+                        <th>Acciones (Control)</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaVuelosBody">
+                    <tr><td colspan="5" style="text-align:center;">Cargando vuelos...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <button class="floating-btn" onclick="toggleChat()">💬</button>
+    <div class="chat-popup" id="chatPopup">
+        <div class="header">
+            Asistente LATAM
+            <span style="margin-left:auto; cursor:pointer;" onclick="toggleChat()">✖</span>
+        </div>
+        
+        <div class="messages" id="chatBox">
+            <div class="msg bot">
+                ¡Hola! Soy el asistente virtual de LATAM.<br><br>
+                ¿En qué módulo necesitas ayuda hoy?
+            </div>
+        </div>
+        
+        <div class="loader" id="loader">Consultando...</div>
+
+        <div class="input-area">
+            <input type="text" id="userInput" placeholder="Escribe tu consulta..." onkeypress="handleEnter(event)">
+            <button class="send" onclick="sendCustomMessage()">➤</button>
+        </div>
+    </div>
+    <script src="js/global.js"></script>
+    <script src="js/vuelos.js"></script>
+    <script>
+        window.onload = function() {
+            cargarTablaVuelos();
+        };
+    </script>
+</body>
+</html>

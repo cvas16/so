@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard LATAM OPS</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="logo">LATAM <span>OPS</span></div>
+        <div class="menu-label">Navegación</div>
+        <a href="index.html" class="nav-btn active"> Inicio</a>
+        <a href="vuelos.html" class="nav-btn"> Vuelos</a>
+        <a href="personal.html" class="nav-btn"> Personal</a>
+        <a href="operaciones.html" class="nav-btn"> Operaciones</a>
+    </div>
+
+    <div class="main-content">
+        <h1>Panel de Control Operativo</h1>
+        
+        <div class="kpi-container">
+            <div class="kpi-card">
+                <div class="kpi-title">Vuelos Activos</div>
+                <div class="kpi-value" id="kpi-vuelos">-</div>
+                <small>En aire o plataforma</small>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-title">Personal en Turno</div>
+                <div class="kpi-value" id="kpi-personal">-</div>
+                <small>Pilotos y Tripulación</small>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-title">Alertas Operativas</div>
+                <div class="kpi-value" id="kpi-alertas" style="color: var(--latam-red);">-</div>
+                <small>Tareas Pendientes</small>
+            </div>
+        </div>
+
+        <h3>Últimos Vuelos Registrados</h3>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Vuelo ID</th>
+                    <th>Ruta</th>
+                    <th>Estado</th>
+                    <th>Hora Salida</th>
+                </tr>
+            </thead>
+            <tbody id="tablaDashboardBody">
+                <tr><td colspan="4">Cargando datos en tiempo real...</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <button class="floating-btn" onclick="toggleChat()">
+        💬 </button>
+
+    <div class="chat-popup" id="chatPopup">
+        <div class="header">
+            Asistente LATAM
+            <span style="margin-left:auto; cursor:pointer;" onclick="toggleChat()">✖</span>
+        </div>
+        
+        <div class="messages" id="chatBox">
+            <div class="msg bot">
+                ¡Hola! Soy el asistente virtual de LATAM.<br><br>
+                ¿En qué módulo necesitas ayuda hoy?
+            </div>
+        </div>
+        
+        <div class="loader" id="loader">Consultando...</div>
+
+        <div class="input-area">
+            <input type="text" id="userInput" placeholder="Escribe tu consulta..." onkeypress="handleEnter(event)">
+            <button class="send" onclick="sendCustomMessage()">➤</button>
+        </div>
+    </div>
+
+    <script src="js/global.js"></script>
+    <script src="js/dashboard.js"></script>
+   
+</body>
+</html>
